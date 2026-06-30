@@ -1,0 +1,13 @@
+using UserManagementAPI.Data;
+using UserManagementAPI.Middleware;
+var builder=WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddSingleton<UserRepository>();
+var app=builder.Build();
+app.UseMiddleware<ExceptionMiddleware>();
+app.UseMiddleware<LoggingMiddleware>();
+app.UseSwagger(); app.UseSwaggerUI();
+app.MapControllers();
+app.Run();
